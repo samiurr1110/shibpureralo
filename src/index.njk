@@ -1,0 +1,84 @@
+---
+layout: base.njk
+---
+{% import "macros.njk" as m %}
+{% set news = collections.news %}
+
+{% if not news.length %}
+<p class="empty-big">এখনও কোনো সংবাদ প্রকাশিত হয়নি। <a href="/admin/">অ্যাডমিন প্যানেল</a> থেকে প্রথম সংবাদটি প্রকাশ করুন।</p>
+{% else %}
+
+{% set tick = news | flag("breaking") | limit(8) %}
+{% if not tick.length %}{% set tick = news | limit(6) %}{% endif %}
+<div class="ticker" aria-label="শিরোনাম">
+  <span class="ticker-label">শিরোনাম</span>
+  <div class="ticker-track">
+    <div class="ticker-move">
+      {% for n in tick %}<a href="{{ n.url }}">{{ n.data.title }}</a>{% endfor %}
+    </div>
+  </div>
+</div>
+
+{% set leads = news | flag("lead") %}
+{% set lead = leads[0] or news[0] %}
+{% set rest = news | exclude(lead.url) %}
+
+<div class="two-col">
+  <div class="front-main">
+    <article class="lead">
+      {{ m.thumb(lead) }}
+      <div class="lead-body">
+        {{ m.label(lead.data.category) }}
+        <h1><a href="{{ lead.url }}">{{ lead.data.title }}</a></h1>
+        {% if lead.data.summary %}<p>{{ lead.data.summary }}</p>{% endif %}
+        <time datetime="{{ lead.date | iso }}">{{ lead.date | bnDateTime }}</time>
+      </div>
+    </article>
+
+    <div class="grid-4">
+      {% for n in rest | limit(4) %}{{ m.card(n, "sm") }}{% endfor %}
+    </div>
+
+    {% set more = rest | skip(4) | limit(12) %}
+    {% if more.length %}
+    <h2 class="section-title">আরও খবর</h2>
+    <div class="list">
+      {% for n in more %}{{ m.card(n, "row") }}{% endfor %}
+    </div>
+    <p class="more-link"><a href="/archive/">সব খবর দেখুন →</a></p>
+    {% endif %}
+  </div>
+
+  <aside class="sidebar">
+    <div class="box tabs">
+      <div class="tab-heads" role="tablist">
+        <button type="button" class="tab-head on" data-tab="latest" role="tab">সর্বশেষ</button>
+        <button type="button" class="tab-head" data-tab="picks" role="tab">বাছাইকৃত</button>
+      </div>
+      <div class="tab-pane on" data-pane="latest">{{ m.ranklist(news | limit(10)) }}</div>
+      <div class="tab-pane" data-pane="picks">
+        {{ m.ranklist(news | flag("pick") | limit(10)) }}
+        <p class="note">সম্পাদকের বাছাই করা খবর</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{% set gal = collections.gallery | limit(6) %}
+{% if gal.length %}
+<section class="gallery-strip">
+  <h2 class="section-title section-title-dark"><a href="/gallery/">ছবি ও ভিডিও</a></h2>
+  <div class="gallery-grid">
+    {% for g in gal %}
+    {% set yt = g.data.youtube | youtubeId %}
+    <a class="gal-item" href="{% if yt %}https://www.youtube.com/watch?v={{ yt }}{% else %}{{ g.data.image }}{% endif %}" target="_blank" rel="noopener">
+      {% if yt %}<img src="https://img.youtube.com/vi/{{ yt }}/hqdefault.jpg" alt="{{ g.data.title }}" loading="lazy"><span class="play">▶</span>
+      {% elif g.data.image %}<img src="{{ g.data.image }}" alt="{{ g.data.title }}" loading="lazy">{% endif %}
+      <span class="gal-cap">{{ g.data.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endif %}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#e8f2ee"/>
+  <rect y="525" width="1200" height="150" fill="#006a4e"/>
+  <circle cx="600" cy="300" r="110" fill="#d71920"/>
+  <g stroke="#006a4e" stroke-width="22" stroke-linecap="round">
+    <path d="M600 110v50M600 440v50M410 300h50M740 300h50M466 166l35 35M699 399l35 35M466 434l35-35M699 201l35-35"/>
+  </g>
+  <text x="600" y="615" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="700" fill="#fff">নমুনা ছবি — Sample image</text>
+</svg>

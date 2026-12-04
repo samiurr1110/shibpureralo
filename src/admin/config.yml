@@ -1,0 +1,90 @@
+# Admin panel (Sveltia CMS) settings for শিবপুরের আলো
+# ▶ Change ONLY the "repo" line below: put your own GitHub username before the slash.
+backend:
+  name: github
+  repo: samiurr1110/shibpureralo
+  branch: main
+
+media_folder: src/uploads
+public_folder: /uploads
+
+collections:
+  - name: news
+    label: "সংবাদ"
+    label_singular: "সংবাদ"
+    folder: src/news
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "শিরোনাম", widget: string }
+      - { name: subtitle, label: "উপরের ছোট লাইন (ঐচ্ছিক)", widget: string, required: false }
+      - { name: date, label: "প্রকাশের সময়", widget: datetime }
+      - name: category
+        label: "বিভাগ"
+        widget: select
+        options:
+          - { label: "শিবপুর", value: shibpur }
+          - { label: "নরসিংদী", value: narsingdi }
+          - { label: "জাতীয়", value: national }
+          - { label: "আন্তর্জাতিক", value: international }
+          - { label: "খেলা", value: sports }
+          - { label: "বিনোদন", value: entertainment }
+          - { label: "শিক্ষা", value: education }
+          - { label: "কৃষি", value: agriculture }
+          - { label: "স্বাস্থ্য", value: health }
+          - { label: "অর্থনীতি", value: economy }
+          - { label: "মতামত", value: opinion }
+          - { label: "ফিচার", value: feature }
+      - { name: image, label: "প্রধান ছবি", widget: image, required: false }
+      - { name: image_caption, label: "ছবির ক্যাপশন", widget: string, required: false }
+      - { name: summary, label: "সংক্ষিপ্ত সার (১–২ লাইন)", widget: text, required: false }
+      - { name: author, label: "প্রতিবেদক", widget: string, default: "নিজস্ব প্রতিবেদক" }
+      - { name: location, label: "স্থান", widget: string, required: false, default: "শিবপুর (নরসিংদী)" }
+      - { name: lead, label: "প্রধান সংবাদ (প্রচ্ছদের বড় জায়গায়)", widget: boolean, default: false, required: false }
+      - { name: breaking, label: "ব্রেকিং — শিরোনাম টিকারে দেখান", widget: boolean, default: false, required: false }
+      - { name: pick, label: "বাছাইকৃত তালিকায় দেখান", widget: boolean, default: false, required: false }
+      - { name: draft, label: "খসড়া (প্রকাশ করবেন না)", widget: boolean, default: false, required: false }
+      - { name: body, label: "মূল লেখা", widget: markdown }
+
+  - name: gallery
+    label: "ছবি ও ভিডিও"
+    label_singular: "ছবি/ভিডিও"
+    folder: src/gallery
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: "শিরোনাম", widget: string }
+      - { name: date, label: "তারিখ", widget: datetime }
+      - { name: image, label: "ছবি (ভিডিও হলে খালি রাখুন)", widget: image, required: false }
+      - { name: youtube, label: "ইউটিউব ভিডিওর লিংক (ছবি হলে খালি রাখুন)", widget: string, required: false }
+      - { name: caption, label: "ক্যাপশন", widget: string, required: false }
+
+  - name: pages
+    label: "স্থায়ী পাতা"
+    files:
+      - { name: about, label: "আমাদের সম্পর্কে", file: src/pages/about.md, fields: [{ name: title, label: "শিরোনাম", widget: string }, { name: body, label: "লেখা", widget: markdown }] }
+      - { name: policy, label: "সম্পাদকীয় নীতিমালা", file: src/pages/editorial-policy.md, fields: [{ name: title, label: "শিরোনাম", widget: string }, { name: body, label: "লেখা", widget: markdown }] }
+      - { name: privacy, label: "গোপনীয়তা নীতি", file: src/pages/privacy.md, fields: [{ name: title, label: "শিরোনাম", widget: string }, { name: body, label: "লেখা", widget: markdown }] }
+      - { name: contact, label: "যোগাযোগ", file: src/pages/contact.md, fields: [{ name: title, label: "শিরোনাম", widget: string }, { name: body, label: "লেখা", widget: markdown }] }
+
+  - name: settings
+    label: "সাইট সেটিংস"
+    files:
+      - name: site
+        label: "পোর্টালের তথ্য (ফুটারে দেখায়)"
+        file: src/_data/site.json
+        fields:
+          - { name: name, label: "পোর্টালের নাম", widget: string }
+          - { name: nameEn, label: "ইংরেজি নাম", widget: string }
+          - { name: tagline, label: "ট্যাগলাইন", widget: string }
+          - { name: url, label: "সাইটের ঠিকানা (যেমন https://shibpureralo.com)", widget: string, required: false }
+          - { name: editor, label: "সম্পাদক", widget: string }
+          - { name: publisher, label: "প্রকাশক", widget: string }
+          - { name: phone, label: "ফোন", widget: string, required: false }
+          - { name: email, label: "ইমেইল", widget: string, required: false }
+          - { name: registration, label: "নিবন্ধন নম্বর", widget: string, required: false }
+          - { name: facebook, label: "ফেসবুক পেজের লিংক", widget: string, required: false }
+          - { name: youtube, label: "ইউটিউব চ্যানেলের লিংক", widget: string, required: false }

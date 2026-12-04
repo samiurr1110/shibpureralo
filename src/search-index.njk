@@ -1,0 +1,5 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+[{% for n in collections.news %}{"t":{{ n.data.title | dump | safe }},"u":{{ n.url | dump | safe }},"d":{{ n.date | bnDate | dump | safe }},"c":{{ n.data.category | catName | dump | safe }},"s":{{ (n.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]

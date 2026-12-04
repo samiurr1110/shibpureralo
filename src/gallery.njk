@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: ছবি ও ভিডিও
+permalink: /gallery/
+---
+<h1 class="page-title">ছবি ও ভিডিও</h1>
+{% set gal = collections.gallery %}
+{% if gal.length %}
+<div class="gallery-page">
+  {% for g in gal %}
+  {% set yt = g.data.youtube | youtubeId %}
+  <figure class="gal-card">
+    {% if yt %}
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ g.data.title }}" loading="lazy" allowfullscreen></iframe></div>
+    {% elif g.data.image %}
+    <a href="{{ g.data.image }}" target="_blank" rel="noopener"><img src="{{ g.data.image }}" alt="{{ g.data.title }}" loading="lazy"></a>
+    {% endif %}
+    <figcaption><strong>{{ g.data.title }}</strong>{% if g.data.caption %} — {{ g.data.caption }}{% endif %}<br><time>{{ g.date | bnDate }}</time></figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty-big">এখনও কোনো ছবি বা ভিডিও নেই।</p>
+{% endif %}

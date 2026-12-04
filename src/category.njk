@@ -1,0 +1,30 @@
+---
+layout: base.njk
+pagination:
+  data: categories
+  size: 1
+  alias: cat
+permalink: "/category/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.name }}"
+---
+{% import "macros.njk" as m %}
+{% set items = collections.news | byCat(cat.slug) %}
+<div class="two-col">
+  <div>
+    <h1 class="page-title cat-{{ cat.group }}-border">{{ cat.name }}</h1>
+    {% if items.length %}
+    <div class="list">
+      {% for n in items | limit(60) %}{{ m.card(n, "row") }}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-big">এই বিভাগে এখনও কোনো খবর নেই।</p>
+    {% endif %}
+  </div>
+  <aside class="sidebar">
+    <div class="box">
+      <h2 class="box-title">সর্বশেষ</h2>
+      {{ m.ranklist(collections.news | limit(8)) }}
+    </div>
+  </aside>
+</div>

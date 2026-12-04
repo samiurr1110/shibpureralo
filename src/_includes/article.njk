@@ -1,0 +1,42 @@
+---
+layout: base.njk
+---
+{% import "macros.njk" as m %}
+<div class="two-col">
+  <article class="article">
+    <nav class="crumb"><a href="/">প্রচ্ছদ</a> › <a href="/category/{{ category }}/">{{ category | catName }}</a></nav>
+    {% if subtitle %}<p class="kicker">{{ subtitle }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="standfirst">{{ summary }}</p>{% endif %}
+    <div class="byline">
+      <strong>{{ author or "নিজস্ব প্রতিবেদক" }}</strong>{% if location %}, {{ location }}{% endif %}<br>
+      <time datetime="{{ page.date | iso }}">প্রকাশ: {{ page.date | bnDateTime }}</time>
+    </div>
+    {{ m.sharebar(title) }}
+    {% if image %}
+    <figure class="lead-fig">
+      <img src="{{ image }}" alt="{{ image_caption or title }}">
+      {% if image_caption %}<figcaption>{{ image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    <div class="article-body">
+      {{ content | safe }}
+    </div>
+    {{ m.sharebar(title) }}
+
+    {% set related = collections.news | byCat(category) | exclude(page.url) | limit(4) %}
+    {% if related.length %}
+    <h2 class="section-title">এ বিভাগের আরও খবর</h2>
+    <div class="grid-4">
+      {% for n in related %}{{ m.card(n, "sm") }}{% endfor %}
+    </div>
+    {% endif %}
+  </article>
+
+  <aside class="sidebar">
+    <div class="box">
+      <h2 class="box-title">সর্বশেষ</h2>
+      {{ m.ranklist(collections.news | exclude(page.url) | limit(8)) }}
+    </div>
+  </aside>
+</div>

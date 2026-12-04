@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: সব খবর
+pagination:
+  data: collections.news
+  size: 20
+  alias: items
+permalink: "/archive/{% if pagination.pageNumber > 0 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+{% import "macros.njk" as m %}
+<h1 class="page-title">সব খবর</h1>
+<div class="list">
+  {% for n in items %}{{ m.card(n, "row") }}{% else %}<p class="empty-big">এখনও কোনো খবর নেই।</p>{% endfor %}
+</div>
+<nav class="pager">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← নতুন খবর</a>{% endif %}
+  <span>পৃষ্ঠা {{ (pagination.pageNumber + 1) | bnNum }} / {{ pagination.pages.length | bnNum }}</span>
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">পুরোনো খবর →</a>{% endif %}
+</nav>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ summary or site.tagline }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary or site.tagline }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  {% if site.url %}<meta property="og:url" content="{{ page.url | absUrl(site.url) }}">
+  <link rel="canonical" href="{{ page.url | absUrl(site.url) }}">{% endif %}
+  {% if image %}<meta property="og:image" content="{{ image | absUrl(site.url) }}">{% endif %}
+  <meta name="theme-color" content="#006a4e">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span><span id="bn-today">{{ page.date | bnDate }}</span> <span class="sep">|</span> <span id="bn-bangabda"></span></span>
+      <span class="topbar-links">
+        {% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener">ফেসবুক</a>{% endif %}
+        {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener">ইউটিউব</a>{% endif %}
+        <a href="/archive/">আর্কাইভ</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="logo" href="/" aria-label="{{ site.name }} প্রচ্ছদ">
+        <svg class="logo-sun" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="#d71920"/><g stroke="#006a4e" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></svg>
+        <span class="logo-text">শিবপুরের <b>আলো</b></span>
+      </a>
+      <p class="tagline">{{ site.tagline }}</p>
+      <form class="search-mini" action="/search/" role="search">
+        <input name="q" type="search" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন">
+        <button type="submit">খুঁজুন</button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="mainnav" aria-label="বিভাগ">
+    <div class="wrap mainnav-in">
+      <a href="/" {% if page.url == "/" %}class="on"{% endif %}>প্রচ্ছদ</a>
+      {% for c in categories %}<a href="/category/{{ c.slug }}/" {% if page.url == "/category/" + c.slug + "/" %}class="on"{% endif %}>{{ c.name }}</a>{% endfor %}
+      <a href="/gallery/" {% if page.url == "/gallery/" %}class="on"{% endif %}>ছবি ও ভিডিও</a>
+    </div>
+  </nav>
+
+  <main class="wrap main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <div class="footer-logo">শিবপুরের <b>আলো</b></div>
+        <p>সম্পাদক: {{ site.editor }}<br>প্রকাশক: {{ site.publisher }}</p>
+        {% if site.phone or site.email %}<p>{% if site.phone %}ফোন: {{ site.phone }}{% endif %}{% if site.phone and site.email %}<br>{% endif %}{% if site.email %}ইমেইল: {{ site.email }}{% endif %}</p>{% endif %}
+        <p>নিবন্ধন: {{ site.registration }}</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about/">আমাদের সম্পর্কে</a>
+        <a href="/editorial-policy/">সম্পাদকীয় নীতিমালা</a>
+        <a href="/privacy/">গোপনীয়তা নীতি</a>
+        <a href="/contact/">যোগাযোগ</a>
+        <a href="/archive/">সব খবর</a>
+      </div>
+    </div>
+    <div class="copyright">© {{ "" | year }} {{ site.name }} — সর্বস্বত্ব সংরক্ষিত</div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

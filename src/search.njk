@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: খবর খুঁজুন
+permalink: /search/
+---
+<h1 class="page-title">খবর খুঁজুন</h1>
+<form class="search-big" action="/search/" role="search">
+  <input id="search-q" name="q" type="search" placeholder="শব্দ লিখুন, যেমন: শিবপুর" aria-label="খবর খুঁজুন">
+  <button type="submit">খুঁজুন</button>
+</form>
+<p id="search-status" class="note"></p>
+<div id="search-results" class="list"></div>
