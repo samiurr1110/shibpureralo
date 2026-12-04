@@ -1,0 +1,14 @@
+{
+  "name": "shibpureralo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "শিবপুরের আলো — অনলাইন সংবাদ পোর্টাল",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}
