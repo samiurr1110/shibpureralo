@@ -1,0 +1,14 @@
+[
+  { "slug": "shibpur", "name": "শিবপুর", "group": "local" },
+  { "slug": "narsingdi", "name": "নরসিংদী", "group": "local" },
+  { "slug": "national", "name": "জাতীয়", "group": "general" },
+  { "slug": "international", "name": "আন্তর্জাতিক", "group": "general" },
+  { "slug": "sports", "name": "খেলা", "group": "general" },
+  { "slug": "entertainment", "name": "বিনোদন", "group": "general" },
+  { "slug": "education", "name": "শিক্ষা", "group": "local" },
+  { "slug": "agriculture", "name": "কৃষি", "group": "local" },
+  { "slug": "health", "name": "স্বাস্থ্য", "group": "general" },
+  { "slug": "economy", "name": "অর্থনীতি", "group": "general" },
+  { "slug": "opinion", "name": "মতামত", "group": "general" },
+  { "slug": "feature", "name": "ফিচার", "group": "general" }
+]
